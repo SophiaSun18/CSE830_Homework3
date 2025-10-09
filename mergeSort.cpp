@@ -64,23 +64,21 @@ void mergeSort(vector<int>& vec, int left, int right) {
 
 int main()
 {
-  int size = 50000;
-  // cin >> size;
-  vector<int> example(size);
+  int size = 400;
+  int trials = 1000;
 
-  for (int i = 0; i < size; i++) {
-    example[i] = rand() % size;
+  vector<vector<int>> allArrays(trials, vector<int>(size));
+  for (int t = 0; t < trials; t++) {
+      for (int i = 0; i < size; i++) {
+          allArrays[t][i] = rand() % size;
+      }
   }
 
   clock_t start_time = clock();
-  for (int i = 0; i < 1; i++) 
-    mergeSort(example, 0, example.size() - 1);
+  for (int t = 0; t < trials; t++) 
+    mergeSort(allArrays[t], 0, size - 1);
   clock_t tot_time = clock() - start_time;
   cout << "Time: " << ((double) tot_time) / (double) CLOCKS_PER_SEC << " seconds" << endl;        
 
-  // for (int i : example) {
-  //   cout << i << " ";
-  // }
-  // cout << endl;
   return 0;
 }
